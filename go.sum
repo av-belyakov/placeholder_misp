@@ -2,6 +2,8 @@ github.com/av-belyakov/cachingstoragewithqueue v0.0.0-20250324142615-a6b53d43d4f
 github.com/av-belyakov/cachingstoragewithqueue v0.0.0-20250324142615-a6b53d43d4f1/go.mod h1:KWRLxhLhcltDkzJUBrbHeH454lhscBuh1TrjwEYYBhg=
 github.com/av-belyakov/objectsmispformat v0.3.7 h1:w3DDu92+4wEaGdcr7Eq/yBtNH5u4esI6DXRDb8L/vuI=
 github.com/av-belyakov/objectsmispformat v0.3.7/go.mod h1:S/t7N5r3A13LAUJxyDzIELw9csyBlZWOYs2aJXqY1yY=
+github.com/av-belyakov/objectsmispformat v0.3.10 h1:Wy0Z2zi1V9xYB4mIO3Wa1xA2/6UmqYBltay/W8amMQc=
+github.com/av-belyakov/objectsmispformat v0.3.10/go.mod h1:S/t7N5r3A13LAUJxyDzIELw9csyBlZWOYs2aJXqY1yY=
 github.com/av-belyakov/simplelogger v0.0.0-20250221120631-077109604215 h1:Hk1RwRSURz+xb63AfuHHIqjPKvX6uJssQpJsBaP7GAk=
 github.com/av-belyakov/simplelogger v0.0.0-20250221120631-077109604215/go.mod h1:yW2ev3nXPP3WY8svBWJpg4PQRl67MTGIaaiXJ0ULRZ8=
 github.com/av-belyakov/zabbixapicommunicator v0.0.0-20250618124251-10a4a23cd7ca h1:10CiLYaxxDD9524HYACXxEIjQY/UzochnUi0vGiL3ao=

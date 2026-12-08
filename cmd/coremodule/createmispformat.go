@@ -25,10 +25,10 @@ func (g *GenerateObjectsFormatMISP) Start(chDecodeJSON <-chan ChanInputCreateMis
 
 		//формируем шаблоны для заполнения
 		eventsMisp := objectsmispformat.NewEventMisp()
-		listObjectsMisp := objectsmispformat.NewListObjectsMispFormat()
+		listObjectsMisp := objectsmispformat.NewListObjectsMispFormat(objectsmispformat.WithDistributionForObjects("1"))
 		defer listObjectsMisp.CleanList()
 
-		listAttributeTmp := objectsmispformat.NewListAttributeTmp(objectsmispformat.WithDistribution("1"))
+		listAttributeTmp := objectsmispformat.NewListAttributeTmp(objectsmispformat.WithDistributionForAttribute("1"))
 		defer listAttributeTmp.CleanAttribute()
 
 		listAttributesMisp := objectsmispformat.NewListAttributesMispFormat()
