@@ -263,6 +263,10 @@ func getNewListAttributes(al map[int]objectsmispformat.AttributesMispFormat, lat
 			v.ObjectRelation = ""
 		}
 
+		//изменяем уровень распределение
+		// это значение отвечает за то кто сможет увидеть это событие после публикации
+		v.Distribution = "3"
+
 		//выключаем автоматическую коореляцию с другими событиями для MISP
 		if (v.Type == "other" || v.Type == "snort") && (v.ObjectRelation == "" || v.ObjectRelation == "snort") {
 			v.DisableCorrelation = true
@@ -342,7 +346,8 @@ func createGalaxyTags(list *MispGalaxyTags) []string {
 
 func getNewListObjects(
 	listObjects map[int]objectsmispformat.ObjectsMispFormat,
-	attachment map[int][]objectsmispformat.AttributeMispFormat) map[int]*objectsmispformat.ObjectsMispFormat {
+	attachment map[int][]objectsmispformat.AttributeMispFormat,
+) map[int]*objectsmispformat.ObjectsMispFormat {
 	nlo := make(map[int]*objectsmispformat.ObjectsMispFormat, len(attachment))
 
 	for k, v := range attachment {
