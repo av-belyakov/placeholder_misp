@@ -28,7 +28,7 @@ func (g *GenerateObjectsFormatMISP) Start(chDecodeJSON <-chan ChanInputCreateMis
 		listObjectsMisp := objectsmispformat.NewListObjectsMispFormat()
 		defer listObjectsMisp.CleanList()
 
-		listAttributeTmp := objectsmispformat.NewListAttributeTmp()
+		listAttributeTmp := objectsmispformat.NewListAttributeTmp(objectsmispformat.WithDistribution("1"))
 		defer listAttributeTmp.CleanAttribute()
 
 		listAttributesMisp := objectsmispformat.NewListAttributesMispFormat()

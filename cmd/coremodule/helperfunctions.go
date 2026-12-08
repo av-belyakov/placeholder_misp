@@ -265,7 +265,7 @@ func getNewListAttributes(al map[int]objectsmispformat.AttributesMispFormat, lat
 
 		//изменяем уровень распределение
 		// это значение отвечает за то кто сможет увидеть это событие после публикации
-		v.Distribution = "3"
+		v.Distribution = "1"
 
 		//выключаем автоматическую коореляцию с другими событиями для MISP
 		if (v.Type == "other" || v.Type == "snort") && (v.ObjectRelation == "" || v.ObjectRelation == "snort") {
@@ -299,13 +299,7 @@ func addListGalaxyTags(lgt *MispGalaxyTags) func(string, any) {
 	)
 
 	searchValue := func(list []string, search string) bool {
-		for _, v := range list {
-			if v == search {
-				return true
-			}
-		}
-
-		return false
+		return slices.Contains(list, search)
 	}
 
 	return func(fieldBranch string, value any) {
