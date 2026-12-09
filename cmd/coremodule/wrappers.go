@@ -30,6 +30,8 @@ func wrapperSetAnyThreatLevelId(f func(a any, num int)) func(a any, num int) {
 			levelId = fmt.Sprint(value)
 		}
 
+		fmt.Println("------- func 'wrapperSetAnyThreatLevelId', BEFORE levelId", levelId)
+
 		switch levelId {
 		case "1":
 			levelId = "3"
@@ -37,6 +39,8 @@ func wrapperSetAnyThreatLevelId(f func(a any, num int)) func(a any, num int) {
 		case "3":
 			levelId = "1"
 		}
+
+		fmt.Println("------- func 'wrapperSetAnyThreatLevelId', AFTER levelId", levelId)
 
 		f(levelId, num)
 	}
