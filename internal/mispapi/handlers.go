@@ -264,6 +264,8 @@ func (m *ModuleMISP) editEvent(ctx context.Context, userAuthKey string, data Inp
 			DisableCorrelation: data.Data.Event.DisableCorrelation,
 		}
 
+		fmt.Printf("---- method 'ModuleMISP.editEvent', eventsMisp.ThreatLevelId:'%+v'\n", updateEvent)
+
 		// обновляем существующее событие
 		_, _, err = rmisp.editEvent(ctx, data.EventId, updateEvent)
 		if err != nil {
