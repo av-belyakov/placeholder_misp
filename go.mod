@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/av-belyakov/cachingstoragewithqueue v0.0.0-20250324142615-a6b53d43d4f1
 	github.com/av-belyakov/objectsmispformat v0.3.10
-	github.com/av-belyakov/simplelogger v0.0.0-20250221120631-077109604215
+	github.com/av-belyakov/simplelogger v0.0.0-20261105081438-f68c19eebf4d
 	github.com/av-belyakov/zabbixapicommunicator v0.0.0-20250618124251-10a4a23cd7ca
 	github.com/brianvoe/gofakeit/v7 v7.15.0
 	github.com/elastic/go-elasticsearch/v8 v8.17.0

@@ -270,6 +270,8 @@ func (g *GenerateObjectsFormatMISP) Start(chDecodeJSON <-chan ChanInputCreateMis
 
 		g.logger.Send("info", fmt.Sprintf("the case with id:'%s' complies with the specified rules and has been submitted for further processing", caseIdStr))
 
+		fmt.Printf("---- method 'GenerateObjectsFormatMISP.Start', eventsMisp.ThreatLevelId:'%s'\n", eventsMisp.ThreatLevelId)
+
 		//выполняем поиск события MISP по caseId в СУБД Sqlite3
 		var eventId string
 		chRes := make(chan sqlite3api.Response)
