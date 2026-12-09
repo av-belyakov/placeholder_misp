@@ -39,6 +39,9 @@ func (g *GenerateObjectsFormatMISP) Start(chDecodeJSON <-chan ChanInputCreateMis
 
 		supportiveListExcludeRule := NewSupportiveListExcludeRuleTmp(g.listRule.GetRuleExclude())
 
+		//вспомогательные обёртки
+		wrapperThreatLevelId := wrapperSetAnyThreatLevelId(eventsMisp.SetAnyThreatLevelId)
+
 		//это основной обработчик параметров входящего объекта
 		listHandlerMisp := map[string][]func(any, int){
 			//event -> events
@@ -46,7 +49,9 @@ func (g *GenerateObjectsFormatMISP) Start(chDecodeJSON <-chan ChanInputCreateMis
 			"event.object.startDate": {eventsMisp.SetAnyTimestamp},
 			"event.details.endDate":  {eventsMisp.SetAnyDate},
 			"event.object.tlp":       {eventsMisp.SetAnyDistribution},
-			"event.object.severity":  {eventsMisp.SetAnyThreatLevelId},
+			"event.object.severity": {
+				wrapperThreatLevelId, // приходится использовать обёртку так как есть есть расхождение в идентификаторах
+			},
 			"event.organisationId":   {eventsMisp.SetAnyOrgId},
 			"event.object.updatedAt": {eventsMisp.SetAnySightingTimestamp},
 			"event.object.owner":     {eventsMisp.SetAnyEventCreatorEmail},
