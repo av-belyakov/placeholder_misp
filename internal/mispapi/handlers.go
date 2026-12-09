@@ -265,12 +265,14 @@ func (m *ModuleMISP) editEvent(ctx context.Context, userAuthKey string, data Inp
 		}
 
 		// обновляем существующее событие
-		_, _, err = rmisp.editEvent(ctx, data.EventId, updateEvent)
+		statCode, res, err := rmisp.editEvent(ctx, data.EventId, updateEvent)
 		if err != nil {
 			m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 
 			return true
 		}
+
+		fmt.Printf("=== nethods 'ModuleMISP.editEvent' status code:'%d', response:'%s'\n", statCode, string(res))
 
 		// event_reports оставляем неизменным, этот объект не должен изменятся
 
