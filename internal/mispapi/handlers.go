@@ -33,7 +33,7 @@ func (m *ModuleMISP) processingEvent(ctx context.Context, userAuthKey string, da
 	}
 
 	// получаем событие по его event id
-	statusCode, rawRes, err := rmisp.getEvent(ctx, data.EventId)
+	statusCode, rawResponse, err := rmisp.getEvent(ctx, data.EventId)
 	if err != nil {
 		m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 	}
@@ -47,7 +47,7 @@ func (m *ModuleMISP) processingEvent(ctx context.Context, userAuthKey string, da
 	}
 
 	var oldEvent EventFromMISP
-	if err = json.Unmarshal(rawRes, &oldEvent); err != nil {
+	if err = json.Unmarshal(rawResponse, &oldEvent); err != nil {
 		m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 
 		return
