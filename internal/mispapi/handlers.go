@@ -91,48 +91,40 @@ func (m *ModuleMISP) addNewEvent(ctx context.Context, userAuthKey string, data I
 		// добавить 'event' с таким id нельзя.
 		// Необходимо удалить предыдущий.
 
-		fmt.Printf("--- ModuleMISP.addNewEvent statusCode:'%d'\nRAW response:'%+v'\n", statusCode, string(rawResponse))
+		if statusCode != http.StatusOK {
+			m.logger.Send("error", supportingfunctions.CustomError(fmt.Errorf("when adding a new event, a response code '%d' is received", statusCode)).Error())
+		}
 
-		resMisp := MispResponse{}
-		if err := json.Unmarshal(rawResponse, &resMisp); err != nil {
+		res := struct {
+			Event struct {
+				Id string `json:"id"`
+			} `json:"Event"`
+		}{}
+		if err := json.Unmarshal(rawResponse, &res); err != nil {
 			m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 
 			return true
 		}
 
-		fmt.Printf("--- ModuleMISP.addNewEvent resMisp.Event:'%+v'\n", resMisp.Event)
-
-		// получаем уникальный id MISP
-		var eventId string
-		for key, value := range resMisp.Event {
-			if key == "id" {
-				if str, ok := value.(string); ok {
-					eventId = str
-
-					break
-				}
-			}
-		}
-
-		if eventId == "" {
+		if res.Event.Id == "" {
 			m.logger.Send("error", supportingfunctions.CustomError(fmt.Errorf("the formation of events of the 'Attributes' type was not performed because the EventID is empty")).Error())
 
 			return true
 		}
 
-		m.logger.Send("info", fmt.Sprintf("new element 'event' with id:'%s' successfully created (case id:'%s')", eventId, data.CaseId))
+		m.logger.Send("info", fmt.Sprintf("new element 'event' with id:'%s' successfully created (case id:'%s')", res.Event.Id, data.CaseId))
 
 		// добавляем event_reports
-		if err := rmisp.sendEventReports(ctx, eventId, data.Data.GetReports()); err != nil {
+		if err := rmisp.sendEventReports(ctx, res.Event.Id, data.Data.GetReports()); err != nil {
 			m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 
 			return true
 		}
 
-		m.logger.Send("info", fmt.Sprintf("element 'event_reports' successfully added to event with id:'%s' (case id:'%s')", eventId, data.CaseId))
+		m.logger.Send("info", fmt.Sprintf("element 'event_reports' successfully added to event with id:'%s' (case id:'%s')", res.Event.Id, data.CaseId))
 
 		// добавляем атрибуты
-		warning, err := rmisp.sendAttribytes(ctx, eventId, data.Data.GetAttributes())
+		warning, err := rmisp.sendAttribytes(ctx, res.Event.Id, data.Data.GetAttributes())
 		if err != nil {
 			// Тут ошибка может быть при добавлении только одного из многих объектов,
 			// соответственно тормозить весь процесс, только из-за того, что была ошибка
@@ -146,15 +138,15 @@ func (m *ModuleMISP) addNewEvent(ctx context.Context, userAuthKey string, data I
 			m.logger.Send("warning", warning)
 		}
 
-		m.logger.Send("info", fmt.Sprintf("some elements 'attribytes' successfully added to event with id:'%s' (case id:'%s')", eventId, data.CaseId))
+		m.logger.Send("info", fmt.Sprintf("some elements 'attribytes' successfully added to event with id:'%s' (case id:'%s')", res.Event.Id, data.CaseId))
 
 		// добавляем объекты
-		if err = rmisp.sendObjects(ctx, eventId, data.Data.GetObjects()); err != nil {
+		if err = rmisp.sendObjects(ctx, res.Event.Id, data.Data.GetObjects()); err != nil {
 			// тут такая же ситуация что и с ошибками при выполнении метода rmisp.sendAttribytes
 			m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 		}
 
-		m.logger.Send("info", fmt.Sprintf("elements 'objects' successfully added to event with id:'%s' (case id:'%s')", eventId, data.CaseId))
+		m.logger.Send("info", fmt.Sprintf("elements 'objects' successfully added to event with id:'%s' (case id:'%s')", res.Event.Id, data.CaseId))
 
 		// берем небольшой таймаут, нужен для того что бы MISP успел обработать и добавить в БД
 		// всё ранее ему переданное, если обработка переданных объектов не была завершена
@@ -163,23 +155,23 @@ func (m *ModuleMISP) addNewEvent(ctx context.Context, userAuthKey string, data I
 		time.Sleep(5 * time.Second)
 
 		// добавляем event_tags
-		if err := rmisp.sendEventTags(ctx, eventId, data.Data.GetObjectTags()); err != nil {
+		if err := rmisp.sendEventTags(ctx, res.Event.Id, data.Data.GetObjectTags()); err != nil {
 			m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 		}
 
-		m.logger.Send("info", fmt.Sprintf("elements 'tags' successfully added to event with id:'%s' (case id:'%s')", eventId, data.CaseId))
+		m.logger.Send("info", fmt.Sprintf("elements 'tags' successfully added to event with id:'%s' (case id:'%s')", res.Event.Id, data.CaseId))
 
 		time.Sleep(5 * time.Second)
 
 		// публикуем добавленное событие
 		// masterKey нужен для публикации события так как пользователь должен иметь более расшириные права
 		// чем могут иметь некоторые обычные пользователи
-		resMsg, err := rmisp.sendRequestPublishEvent(ctx, eventId)
+		resMsg, err := rmisp.sendRequestPublishEvent(ctx, res.Event.Id)
 		if err != nil {
 			m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 		}
 		if resMsg != "" {
-			m.logger.Send("info", fmt.Sprintf("event with id:'%s' (case id:'%s') %s", eventId, data.CaseId, resMsg))
+			m.logger.Send("info", fmt.Sprintf("event with id:'%s' (case id:'%s') %s", res.Event.Id, data.CaseId, resMsg))
 		}
 
 		// отправляем в ядро информацию по event Id, при этом новый eventId
@@ -187,7 +179,7 @@ func (m *ModuleMISP) addNewEvent(ctx context.Context, userAuthKey string, data I
 		// обновления или создания новой связки caseId - eventId
 		outMsg := OutputSetting{
 			Command:    "send event id",
-			EventId:    eventId,
+			EventId:    res.Event.Id,
 			CaseId:     data.CaseId,
 			RootId:     data.RootId,
 			TaskId:     data.TaskId,
@@ -198,7 +190,7 @@ func (m *ModuleMISP) addNewEvent(ctx context.Context, userAuthKey string, data I
 		// получаем из тегов список сенсоров по которым нужна дополнитеьльная информация
 		listSensors := createListSensors(*data.Data.ObjectTags)
 		if len(listSensors) == 0 {
-			m.logger.Send("error", supportingfunctions.CustomError(fmt.Errorf("the sensor list  on object tags '%+v' for event with id:'%s' (case id:'%s') is empty", data.Data.ObjectTags, eventId, data.CaseId)).Error())
+			m.logger.Send("error", supportingfunctions.CustomError(fmt.Errorf("the sensor list  on object tags '%+v' for event with id:'%s' (case id:'%s') is empty", data.Data.ObjectTags, res.Event.Id, data.CaseId)).Error())
 
 			return true
 		}
@@ -219,7 +211,7 @@ func (m *ModuleMISP) addNewEvent(ctx context.Context, userAuthKey string, data I
 		outMsg.Data = reqSensorId
 		m.SendDataOutput(outMsg)
 
-		m.logger.Send("info", fmt.Sprintf("event with id:'%s' (case id:'%s') send request 'get sensor information' to core module", eventId, data.CaseId))
+		m.logger.Send("info", fmt.Sprintf("event with id:'%s' (case id:'%s') send request 'get sensor information' to core module", res.Event.Id, data.CaseId))
 
 		return true
 	})
