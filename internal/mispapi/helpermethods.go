@@ -1,9 +1,9 @@
 package mispapi
 
-import "github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+import "github.com/av-belyakov/placeholder_misp/v2/interfaces"
 
 // NewLogWrite создаёт вспомогательный тип для логирования
-func NewLogWrite(l commoninterfaces.Logger) *LogWrite {
+func NewLogWrite(l interfaces.Logger) *LogWrite {
 	return &LogWrite{logger: l}
 }
 

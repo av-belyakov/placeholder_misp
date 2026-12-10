@@ -3,7 +3,7 @@ package natsapi
 import (
 	"github.com/nats-io/nats.go"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 )
 
 // ApiNatsModule настройки для API NATS
@@ -13,8 +13,8 @@ type ApiNatsModule struct {
 	host          string
 	cachettl      int
 	port          int
-	logger        commoninterfaces.Logger
-	counting      commoninterfaces.Counter
+	logger        interfaces.Logger
+	counting      interfaces.Counter
 	chanOutput    chan OutputSettings //канал для отправки данных ИЗ модуля
 	chanInput     chan InputSettings  //канал для приема данных В модуль
 	sendCommand   bool

@@ -2,9 +2,11 @@ package elasticsearchapi
 
 import (
 	"bytes"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"strings"
@@ -76,7 +78,7 @@ func (edb *ElasticsearchDB) Write(msgType, msg string) error {
 	}
 
 	r := map[string]any{}
-	if err = json.NewDecoder(res.Body).Decode(&r); err != nil {
+	if err := json.UnmarshalDecode(jsontext.NewDecoder(res.Body), &r); err != nil && err != io.EOF {
 		return supportingfunctions.CustomError(err)
 	}
 

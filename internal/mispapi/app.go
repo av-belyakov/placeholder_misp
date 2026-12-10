@@ -8,7 +8,7 @@ import (
 
 	"github.com/av-belyakov/cachingstoragewithqueue"
 	"github.com/av-belyakov/objectsmispformat"
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/confighandler"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/supportingfunctions"
 )
@@ -46,7 +46,7 @@ func NewModuleMISP(
 	host string,
 	authKey string,
 	org []confighandler.Organization,
-	logger commoninterfaces.Logger) (*ModuleMISP, error) {
+	logger interfaces.Logger) (*ModuleMISP, error) {
 
 	l := NewLogWrite(logger)
 	cache, err := cachingstoragewithqueue.NewCacheStorage(

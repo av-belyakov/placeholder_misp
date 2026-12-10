@@ -12,7 +12,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/dicontainer"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/mispapi"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/natsapi"
@@ -21,14 +21,14 @@ import (
 )
 
 type CoreHandler struct {
-	logger  commoninterfaces.Logger
-	counter commoninterfaces.Counter
+	logger  interfaces.Logger
+	counter interfaces.Counter
 	rules   dicontainer.RulesHandler
 }
 
 func NewCoreHandler(
-	logger commoninterfaces.Logger,
-	counter commoninterfaces.Counter,
+	logger interfaces.Logger,
+	counter interfaces.Counter,
 	rules dicontainer.RulesHandler,
 ) *CoreHandler {
 	return &CoreHandler{

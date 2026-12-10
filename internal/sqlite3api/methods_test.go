@@ -9,8 +9,8 @@ import (
 
 	"github.com/av-belyakov/simplelogger"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/constants"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/logginghandler"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/sqlite3api"
 )
@@ -29,7 +29,7 @@ func TestMethods(t *testing.T) {
 		log.Fatalln(err)
 	}
 
-	chZabbix := make(chan commoninterfaces.Messager)
+	chZabbix := make(chan interfaces.Messager)
 	logging := logginghandler.New(simpleLogger, chZabbix)
 
 	go func(ctx context.Context, log *logginghandler.LoggingChan) {

@@ -1,6 +1,6 @@
 module github.com/av-belyakov/placeholder_misp/v2
 
-go 1.26.5
+go 1.27.4
 
 require (
 	github.com/av-belyakov/cachingstoragewithqueue v0.0.0-20250324142615-a6b53d43d4f1

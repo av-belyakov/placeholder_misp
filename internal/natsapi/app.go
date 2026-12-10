@@ -4,11 +4,11 @@ package natsapi
 import (
 	"errors"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 )
 
 // New настраивает новый модуль взаимодействия с API NATS
-func New(logger commoninterfaces.Logger, counting commoninterfaces.Counter, opts ...NatsApiOptions) (*ApiNatsModule, error) {
+func New(logger interfaces.Logger, counting interfaces.Counter, opts ...NatsApiOptions) (*ApiNatsModule, error) {
 	api := &ApiNatsModule{
 		cachettl:    60,
 		sendCommand: true,

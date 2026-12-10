@@ -7,7 +7,7 @@ import (
 
 	zabbixapicommunicator "github.com/av-belyakov/zabbixapicommunicator/cmd"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/supportingfunctions"
 )
 
@@ -15,8 +15,8 @@ import (
 func WrappersZabbixInteraction(
 	ctx context.Context,
 	settings WrappersZabbixInteractionSettings,
-	logging commoninterfaces.WriterLoggingData,
-	channelZabbix <-chan commoninterfaces.Messager) {
+	logging interfaces.WriterLoggingData,
+	channelZabbix <-chan interfaces.Messager) {
 
 	connTimeout := time.Duration(7 * time.Second)
 	zc, err := zabbixapicommunicator.New(zabbixapicommunicator.SettingsZabbixConnection{

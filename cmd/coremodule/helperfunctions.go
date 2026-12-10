@@ -6,13 +6,13 @@ import (
 	"slices"
 
 	"github.com/av-belyakov/objectsmispformat"
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	rules "github.com/av-belyakov/placeholder_misp/v2/internal/ruleshandler"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/supportingfunctions"
 )
 
 // удаляет элемент из списка атрибутов
-func delElementAttributes(er *ExclusionRules, la *objectsmispformat.ListAttributesMispFormat, logger commoninterfaces.Logger) {
+func delElementAttributes(er *ExclusionRules, la *objectsmispformat.ListAttributesMispFormat, logger interfaces.Logger) {
 	for _, v := range er.SearchObjectName("observables") {
 		if attr, ok := la.DelElementList(v.SequenceNumber); ok {
 			logger.Send("warning", fmt.Sprintf("'an attribute with a value of '%s' has been removed'", attr.Value))

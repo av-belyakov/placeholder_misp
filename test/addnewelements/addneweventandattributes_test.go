@@ -16,8 +16,8 @@ import (
 	"github.com/av-belyakov/simplelogger"
 
 	"github.com/av-belyakov/placeholder_misp/v2/cmd/coremodule"
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/constants"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/confighandler"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/countermessage"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/logginghandler"
@@ -78,7 +78,7 @@ var _ = Describe("Addneweventandattributes", Ordered, func() {
 			log.Fatalf("error module 'simplelogger': %v", err)
 		}
 
-		chZabbix := make(chan commoninterfaces.Messager)
+		chZabbix := make(chan interfaces.Messager)
 		counting = countermessage.New(chZabbix)
 		logging = logginghandler.New(simpleLogger, chZabbix)
 

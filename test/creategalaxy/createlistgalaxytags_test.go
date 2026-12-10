@@ -14,7 +14,7 @@ import (
 	"github.com/av-belyakov/simplelogger"
 
 	"github.com/av-belyakov/placeholder_misp/v2/cmd/coremodule"
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/logginghandler"
 	rules "github.com/av-belyakov/placeholder_misp/v2/internal/ruleshandler"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/supportingfunctions"
@@ -125,7 +125,7 @@ var _ = Describe("Createlistgalaxytags", Ordered, func() {
 		chanDone = make(chan struct{})
 		stopped = make(chan bool)
 
-		chZabbix := make(chan commoninterfaces.Messager)
+		chZabbix := make(chan interfaces.Messager)
 
 		simpleLogger, err := simplelogger.NewSimpleLogger(context.Background(), "palceholder_misp", simplelogger.CreateOptions())
 		if err != nil {
@@ -140,7 +140,7 @@ var _ = Describe("Createlistgalaxytags", Ordered, func() {
 		//инициализация списка правил
 		listRules, _, errRules = rules.NewListRule("placeholder_misp", "rules", "mispmsgrule.yaml")
 
-		go func(logging commoninterfaces.Logger) {
+		go func(logging interfaces.Logger) {
 			for {
 				select {
 				case msg := <-logging.GetChan():

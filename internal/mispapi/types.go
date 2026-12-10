@@ -6,7 +6,7 @@ import (
 	"github.com/av-belyakov/cachingstoragewithqueue"
 	"github.com/av-belyakov/objectsmispformat"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/confighandler"
 )
 
@@ -16,7 +16,7 @@ type ModuleMISP struct {
 	organistions []confighandler.Organization
 	host         string
 	authKey      string
-	logger       commoninterfaces.Logger
+	logger       interfaces.Logger
 	chInput      chan InputSettings //канал для отправки данных В модуль
 	chOutput     chan OutputSetting //канал для отправки данных ИЗ модуля
 }
@@ -128,6 +128,7 @@ type RequestSensorInformation struct {
 
 type EventFromMISP struct {
 	Event struct {
+		Id        string `json:"id"`
 		UUID      string `json:"uuid"`
 		Attribute []struct {
 			Id string `json:"id"`
