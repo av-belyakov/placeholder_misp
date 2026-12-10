@@ -77,7 +77,7 @@ func (m *ModuleMISP) addNewEvent(ctx context.Context, userAuthKey string, data I
 		// отправляет в API MISP событие типа Event и возвращает результат который содержит
 		// id события в MISP, у MISP свой уникальный id для событий
 		// только с использованием этого id в MISP добавляются все остальные объекты
-		_, resBodyByte, err := rmisp.sendEvent(ctx, data.Data.GetEvent())
+		statusCode, rawResponse, err := rmisp.sendEvent(ctx, data.Data.GetEvent())
 		if err != nil {
 			m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 
@@ -91,12 +91,16 @@ func (m *ModuleMISP) addNewEvent(ctx context.Context, userAuthKey string, data I
 		// добавить 'event' с таким id нельзя.
 		// Необходимо удалить предыдущий.
 
+		fmt.Printf("--- ModuleMISP.addNewEvent statusCode:'%d'\nRAW response:'%+v'\n", statusCode, string(rawResponse))
+
 		resMisp := MispResponse{}
-		if err := json.Unmarshal(resBodyByte, &resMisp); err != nil {
+		if err := json.Unmarshal(rawResponse, &resMisp); err != nil {
 			m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 
 			return true
 		}
+
+		fmt.Printf("--- ModuleMISP.addNewEvent resMisp.Event:'%+v'\n", resMisp.Event)
 
 		// получаем уникальный id MISP
 		var eventId string
@@ -264,17 +268,13 @@ func (m *ModuleMISP) editEvent(ctx context.Context, userAuthKey string, data Inp
 			DisableCorrelation: data.Data.Event.DisableCorrelation,
 		}
 
-		fmt.Printf("---- method 'ModuleMISP.editEvent', eventsMisp.ThreatLevelId:'%+v'\n", updateEvent)
-
 		// обновляем существующее событие
-		statCode, res, err := rmisp.editEvent(ctx, data.EventId, updateEvent)
+		_, _, err = rmisp.editEvent(ctx, data.EventId, updateEvent)
 		if err != nil {
 			m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 
 			return true
 		}
-
-		fmt.Printf("=== nethods 'ModuleMISP.editEvent' status code:'%d', response:'%s'\n", statCode, string(res))
 
 		// event_reports оставляем неизменным, этот объект не должен изменятся
 
