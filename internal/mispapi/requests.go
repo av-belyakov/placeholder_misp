@@ -2,7 +2,8 @@ package mispapi
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"strings"
@@ -208,7 +209,7 @@ func (rmisp *requestMISP) sendAttribytes(ctx context.Context, eventId string, da
 		if errTmp != nil {
 			err = errors.Join(err, supportingfunctions.CustomError(fmt.Errorf("'attributes' id:'%s' add, %w", eventId, errTmp)))
 
-			attrObject, errTmp := json.MarshalIndent(data[k], "", "  ")
+			attrObject, errTmp := json.Marshal(data[k], jsontext.WithIndent(" "))
 			if errTmp != nil {
 				err = errors.Join(err, supportingfunctions.CustomError(fmt.Errorf("'attributes' id:'%s' add, %w", eventId, errTmp)))
 			}

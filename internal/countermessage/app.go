@@ -6,13 +6,13 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/informationcountingstorage"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/supportingfunctions"
 )
 
 // New конструктор счетчика сообщений
-func New(ch chan<- commoninterfaces.Messager) *CounterMessage {
+func New(ch chan<- interfaces.Messager) *CounterMessage {
 	return &CounterMessage{
 		storage:  informationcountingstorage.NewInformationMessageCountingStorage(),
 		chOutput: ch,

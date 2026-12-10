@@ -9,8 +9,8 @@ import (
 	"github.com/av-belyakov/simplelogger"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/constants"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/logginghandler"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/sqlite3api"
 )
@@ -25,7 +25,7 @@ func TestMain(m *testing.M) {
 		log.Fatalln(err)
 	}
 
-	chZabbix := make(chan commoninterfaces.Messager)
+	chZabbix := make(chan interfaces.Messager)
 	logging := logginghandler.New(simpleLogger, chZabbix)
 
 	module, err = sqlite3api.New(context.Background(), "../../backupdb/sqlite3_backup.db", logging)

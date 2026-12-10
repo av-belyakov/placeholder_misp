@@ -1,4 +1,4 @@
-package commoninterfaces
+package interfaces
 
 // ************** счетчик ***************
 

@@ -10,12 +10,12 @@ import (
 
 	_ "github.com/mattn/go-sqlite3"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/supportingfunctions"
 )
 
 // New инициализирует новый модуль взаимодействия с Sqlite3 API
-func New(ctx context.Context, pathDb string, logging commoninterfaces.Logger) (*ApiSqlite3Module, error) {
+func New(ctx context.Context, pathDb string, logging interfaces.Logger) (*ApiSqlite3Module, error) {
 	module := &ApiSqlite3Module{
 		logger:    logging,
 		chRequest: make(chan Request)}

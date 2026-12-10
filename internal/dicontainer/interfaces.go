@@ -5,7 +5,7 @@ import (
 
 	"github.com/av-belyakov/simplelogger"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/confighandler"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/mispapi"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/natsapi"
@@ -14,7 +14,7 @@ import (
 )
 
 type Logger interface {
-	GetChan() <-chan commoninterfaces.Messager
+	GetChan() <-chan interfaces.Messager
 	Send(msgType, message string)
 	Close()
 }

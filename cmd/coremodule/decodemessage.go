@@ -1,22 +1,22 @@
 package coremodule
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"reflect"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/supportingfunctions"
 )
 
 type HandlerJsonMessageSettings struct {
-	logger  commoninterfaces.Logger
-	counter commoninterfaces.Counter
+	logger  interfaces.Logger
+	counter interfaces.Counter
 }
 
 // NewHandlerJSON конструктор нового обработчика JSON сообщения
-func NewHandlerJSON(counter commoninterfaces.Counter, logger commoninterfaces.Logger) *HandlerJsonMessageSettings {
+func NewHandlerJSON(counter interfaces.Counter, logger interfaces.Logger) *HandlerJsonMessageSettings {
 	return &HandlerJsonMessageSettings{
 		logger:  logger,
 		counter: counter,

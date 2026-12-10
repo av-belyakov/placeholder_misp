@@ -11,8 +11,8 @@ import (
 	"golang.org/x/sync/errgroup"
 
 	"github.com/av-belyakov/placeholder_misp/v2/cmd/coremodule"
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/constants"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/appversion"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/dicontainer"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/supportingfunctions"
@@ -31,7 +31,7 @@ func NewApp(ctx context.Context) *App {
 		log.Fatalf("error, it is impossible to form root path (%s)", err.Error())
 	}
 
-	ch := make(chan commoninterfaces.Messager)
+	ch := make(chan interfaces.Messager)
 	app := &App{
 		ctx:         ctx,
 		diContainer: dicontainer.NewDIContainer(rootPath, ch),
