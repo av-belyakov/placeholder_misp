@@ -1,10 +1,10 @@
 package logginghandler
 
 import (
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 )
 
-func (l *LoggingChan) GetChan() <-chan commoninterfaces.Messager {
+func (l *LoggingChan) GetChan() <-chan interfaces.Messager {
 	return l.chanLogging
 }
 

@@ -1,7 +1,7 @@
 package coremodule
 
 import (
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/dicontainer"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/mispapi"
 )
@@ -44,14 +44,14 @@ type GenerateObjectsFormatMISP struct {
 	mispModule    mispapi.ModuleMispHandler
 	sqlite3Module dicontainer.DB
 	listRule      dicontainer.RulesHandler
-	counter       commoninterfaces.Counter
-	logger        commoninterfaces.Logger
+	counter       interfaces.Counter
+	logger        interfaces.Logger
 }
 
 type SettingsGenerateObjectsFormatMISP struct {
 	MispModule    mispapi.ModuleMispHandler
 	Sqlite3Module dicontainer.DB
 	ListRule      dicontainer.RulesHandler
-	Counter       commoninterfaces.Counter
-	Logger        commoninterfaces.Logger
+	Counter       interfaces.Counter
+	Logger        interfaces.Logger
 }

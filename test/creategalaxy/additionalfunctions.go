@@ -1,12 +1,12 @@
 package testcreategalaxy_test
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"reflect"
 	"runtime"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	rules "github.com/av-belyakov/placeholder_misp/v2/internal/ruleshandler"
 )
 
@@ -29,7 +29,7 @@ func DecodeJsonObject(
 	cmispf chan<- ChanInputCreateMispFormat,
 	b []byte,
 	listRule *rules.ListRule,
-	logger commoninterfaces.Logger,
+	logger interfaces.Logger,
 	cmispfDone chan<- bool,
 ) {
 	listMap := map[string]interface{}{}
@@ -41,7 +41,7 @@ func DecodeJsonObject(
 }
 
 func processingReflectAnySimpleType(
-	logger commoninterfaces.Logger,
+	logger interfaces.Logger,
 	chanOutMispFormat chan<- ChanInputCreateMispFormat,
 	name interface{},
 	anyType interface{},
@@ -163,7 +163,7 @@ func processingReflectAnySimpleType(
 }
 
 func processingReflectMap(
-	logger commoninterfaces.Logger,
+	logger interfaces.Logger,
 	chanOutMispFormat chan<- ChanInputCreateMispFormat,
 	l map[string]interface{},
 	lr *rules.ListRule,
@@ -212,7 +212,7 @@ func processingReflectMap(
 }
 
 func processingReflectSlice(
-	logger commoninterfaces.Logger,
+	logger interfaces.Logger,
 	chanOutMispFormat chan<- ChanInputCreateMispFormat,
 	l []interface{},
 	lr *rules.ListRule,

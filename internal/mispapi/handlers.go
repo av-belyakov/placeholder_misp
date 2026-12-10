@@ -2,7 +2,7 @@ package mispapi
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"net/http"
@@ -33,7 +33,7 @@ func (m *ModuleMISP) processingEvent(ctx context.Context, userAuthKey string, da
 	}
 
 	// получаем событие по его event id
-	statusCode, raw, err := rmisp.getEvent(ctx, data.EventId)
+	statusCode, rawResponse, err := rmisp.getEvent(ctx, data.EventId)
 	if err != nil {
 		m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 	}
@@ -47,7 +47,7 @@ func (m *ModuleMISP) processingEvent(ctx context.Context, userAuthKey string, da
 	}
 
 	var oldEvent EventFromMISP
-	if err = json.Unmarshal(raw, &oldEvent); err != nil {
+	if err = json.Unmarshal(rawResponse, &oldEvent); err != nil {
 		m.logger.Send("error", supportingfunctions.CustomError(err).Error())
 
 		return
@@ -246,7 +246,7 @@ func (m *ModuleMISP) editEvent(ctx context.Context, userAuthKey string, data Inp
 			OrgId:              data.Data.Event.OrgId,
 			OrgcId:             data.Data.Event.OrgcId,
 			Info:               data.Data.Event.Info,
-			Uuid:               data.Data.Event.Uuid,
+			Uuid:               oldEvent.Event.UUID, // ВАЖНЫЙ ПАРАМЕТР, нужен именно UUID уже существующего события
 			Date:               data.Data.Event.Date,
 			Analysis:           data.Data.Event.Analysis,
 			Distribution:       data.Data.Event.Distribution,

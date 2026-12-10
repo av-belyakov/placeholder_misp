@@ -10,13 +10,13 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/countermessage"
 )
 
 var (
 	cm         *countermessage.CounterMessage
-	chMessager chan commoninterfaces.Messager = make(chan commoninterfaces.Messager)
+	chMessager chan interfaces.Messager = make(chan interfaces.Messager)
 )
 
 type MessageSettings struct {

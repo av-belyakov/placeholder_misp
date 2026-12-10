@@ -1,7 +1,7 @@
 package dicontainer
 
 import (
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 )
 
 // DiContainer DI контейнер
@@ -17,6 +17,6 @@ type DiContainer struct {
 	nats     NatsConnecter
 	misp     MispConnecter
 
-	ch      chan commoninterfaces.Messager
+	ch      chan interfaces.Messager
 	rootDir string
 }

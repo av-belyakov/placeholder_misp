@@ -14,8 +14,8 @@ import (
 	"github.com/av-belyakov/simplelogger"
 
 	"github.com/av-belyakov/placeholder_misp/v2/cmd/coremodule"
-	"github.com/av-belyakov/placeholder_misp/v2/commoninterfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/constants"
+	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/countermessage"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/logginghandler"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/mispapi"
@@ -36,7 +36,7 @@ const (
 var (
 	counting  *countermessage.CounterMessage
 	logging   *logginghandler.LoggingChan
-	chZabbix  chan commoninterfaces.Messager
+	chZabbix  chan interfaces.Messager
 	listRules *rules.ListRule
 )
 
@@ -78,7 +78,7 @@ func TestMain(m *testing.M) {
 		log.Panicln(err)
 	}
 
-	chZabbix = make(chan commoninterfaces.Messager)
+	chZabbix = make(chan interfaces.Messager)
 	counting = countermessage.New(chZabbix)
 
 	simpleLogger, err := simplelogger.NewSimpleLogger(
@@ -109,7 +109,7 @@ func TestCreateMispObjects(t *testing.T) {
 	counting.Start(ctx)
 
 	// сообщения для логирования
-	go func(ctx context.Context, logging commoninterfaces.Logger) {
+	go func(ctx context.Context, logging interfaces.Logger) {
 		for {
 			select {
 			case <-ctx.Done():
@@ -125,7 +125,7 @@ func TestCreateMispObjects(t *testing.T) {
 	logging.Send("test_logging_message", "check logging module")
 
 	// заглушка для счётчика
-	go func(ctx context.Context, chz <-chan commoninterfaces.Messager) {
+	go func(ctx context.Context, chz <-chan interfaces.Messager) {
 		for {
 			select {
 			case <-ctx.Done():

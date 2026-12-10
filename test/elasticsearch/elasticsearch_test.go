@@ -4,7 +4,8 @@ import (
 	"bufio"
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"net/http"
 	"os"
@@ -118,7 +119,7 @@ var _ = Describe("Testelasticsearch", Ordered, func() {
 			Expect(err).ShouldNot(HaveOccurred())
 
 			r := map[string]interface{}{}
-			err = json.NewDecoder(res.Body).Decode(&r)
+			err = json.UnmarshalDecode(jsontext.NewDecoder(res.Body), &r)
 
 			fmt.Println("____________________ INDEX response: ")
 			for k, v := range r {
@@ -152,7 +153,7 @@ var _ = Describe("Testelasticsearch", Ordered, func() {
 			//fmt.Println("RESPONSE: ", res)
 
 			r := map[string]interface{}{}
-			err = json.NewDecoder(res.Body).Decode(&r)
+			err = json.UnmarshalDecode(jsontext.NewDecoder(res.Body), &r)
 			Expect(err).ShouldNot(HaveOccurred())
 
 			fmt.Println("RESPONSE: ", r)
