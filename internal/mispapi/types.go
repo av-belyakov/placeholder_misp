@@ -80,7 +80,7 @@ type AuthorizationDataMISP struct {
 }
 
 type MispResponse struct {
-	Event map[string]interface{} `json:"event"`
+	Event map[string]any `json:"event"`
 }
 
 type requestMISP struct {
