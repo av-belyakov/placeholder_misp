@@ -16,13 +16,14 @@ import (
 )
 
 const (
-	Case_Id     int = 711711
-	Source_Name     = "test-source"
+	Source_Name = "test-source"
 )
 
 func TestMethods(t *testing.T) {
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
+	caseId := 710001
+	eventId := 112233
+
+	ctx := t.Context()
 
 	simpleLogger, err := simplelogger.NewSimpleLogger(context.Background(), constants.Root_Dir, []simplelogger.Options{})
 	if err != nil {
@@ -45,34 +46,45 @@ func TestMethods(t *testing.T) {
 		}
 	}(ctx, logging)
 
-	module, err := sqlite3api.New(ctx, "../../backupdb/sqlite3_backup.db", logging)
+	module, err := sqlite3api.New(ctx, "../../sqlite3/sqlite3.db", logging)
 	assert.NoError(t, err)
-	defer module.ConnectionClose()
 
-	t.Run("Тест 1. Добавляем запись", func(t *testing.T) {
-		err := module.UpdateCaseId(ctx, Source_Name, Case_Id, 700001)
-		assert.NoError(t, err)
+	t.Run("Типовые операции", func(t *testing.T) {
+		t.Run("Поиск записи которой не должно быть", func(t *testing.T) {
+			eventIds, err := module.SearchCaseId(ctx, Source_Name, caseId)
+			assert.NoError(t, err)
+			assert.Equal(t, len(eventIds), 0)
+		})
 
-		eventId, err := module.SearchCaseId(ctx, Source_Name, Case_Id)
-		assert.NoError(t, err)
-		assert.Equal(t, eventId, 700001)
+		t.Run("Добавление новой записи", func(t *testing.T) {
+			// добавление
+			err = module.CreateCaseId(ctx, sqlite3api.PlaceholderMisp{
+				CaseId:  caseId,
+				EventId: eventId,
+				Source:  Source_Name,
+			})
+			assert.NoError(t, err)
+		})
+
+		t.Run("Обновление существующей записи", func(t *testing.T) {
+			newEventId := 6712
+			err = module.UpdateCaseId(ctx, Source_Name, caseId, newEventId)
+			assert.NoError(t, err)
+
+			eventIds, err := module.SearchCaseId(ctx, Source_Name, caseId)
+			assert.NoError(t, err)
+			assert.NotEmpty(t, eventIds)
+			assert.Equal(t, eventIds[0], newEventId)
+		})
+
+		t.Run("Удаляем запись", func(t *testing.T) {
+			err := module.DeleteCaseId(ctx, caseId, Source_Name)
+			assert.NoError(t, err)
+
+			eventIds, err := module.SearchCaseId(ctx, Source_Name, caseId)
+			assert.NoError(t, err)
+			assert.Equal(t, len(eventIds), 0)
+		})
 	})
 
-	t.Run("Тест 2. Обновляем запись", func(t *testing.T) {
-		err := module.UpdateCaseId(ctx, Source_Name, Case_Id, 7000221)
-		assert.NoError(t, err)
-
-		eventId, err := module.SearchCaseId(ctx, Source_Name, Case_Id)
-		assert.NoError(t, err)
-		assert.Equal(t, eventId, 7000221)
-	})
-
-	t.Run("Тест 3. Удаляем запись", func(t *testing.T) {
-		err := module.DeleteCaseId(ctx, Case_Id)
-		assert.NoError(t, err)
-
-		eventId, err := module.SearchCaseId(ctx, Source_Name, Case_Id)
-		assert.NoError(t, err)
-		assert.Equal(t, eventId, 0)
-	})
 }

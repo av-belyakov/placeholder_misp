@@ -2,18 +2,8 @@ package sqlite3api
 
 import (
 	"context"
-	"fmt"
+	"time"
 )
-
-// Ping проверка соединения с БД
-func (module *ApiSqlite3Module) Ping(ctx context.Context) error {
-	return module.db.PingContext(ctx)
-}
-
-// ConnectionClose закрывает соединение с БД
-func (module *ApiSqlite3Module) ConnectionClose() {
-	module.db.Close()
-}
 
 // GetChRequest канал для запросов к модулю
 func (module *ApiSqlite3Module) GetChRequest() <-chan Request {
@@ -26,53 +16,68 @@ func (module *ApiSqlite3Module) SendData(req Request) {
 }
 
 // SearchCaseId поиск информации по caseId
-func (module *ApiSqlite3Module) SearchCaseId(ctx context.Context, source string, caseId int) (result int, err error) {
-	rows, err := module.db.QueryContext(ctx, "SELECT eventId FROM placeholder_misp WHERE caseId=? AND source=?", caseId, source)
-	if err != nil {
-		return result, err
-	}
-	defer rows.Close()
+func (module *ApiSqlite3Module) SearchCaseId(ctx context.Context, source string, caseId int) (result []int, err error) {
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
 
-	for rows.Next() {
-		if err := rows.Scan(&result); err != nil {
-			break
-		}
+	eventIds := []int{}
+	res := module.db.WithContext(ctx).
+		Table("placeholder_misp").
+		Select("eventId").
+		Where("caseId=? AND source=?", caseId, source).
+		Find(&eventIds)
+	if res.Error != nil {
+		return eventIds, res.Error
 	}
 
-	return result, rows.Err()
+	return eventIds, nil
+}
+
+// CreateCaseId обнавляет содержимое таблицы по caseId, если caseId не найдено, добавляет
+func (module *ApiSqlite3Module) CreateCaseId(ctx context.Context, pcm PlaceholderMisp) error {
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
+
+	res := module.db.WithContext(ctx).
+		Table("placeholder_misp").
+		Omit("id", "created_at", "updated_at", "deleted_at"). // не учитывать эти, обязательные для gorm, поля так как используется уже существующая таблица
+		//Select("caseId", "eventId", "source"). // вывести только эти поля
+		Create(&pcm)
+
+	if res.Error != nil {
+		return res.Error
+	}
+
+	return nil
 }
 
 // UpdateCaseId обнавляет содержимое таблицы по caseId, если caseId не найдено, добавляет
 func (module *ApiSqlite3Module) UpdateCaseId(ctx context.Context, source string, caseId, eventId int) error {
-	id, err := module.SearchCaseId(ctx, source, caseId)
-	if err != nil {
-		fmt.Printf("error: module 'UpdateCaseId', SearchCaseId, source:'%s', caseId:'%d', eventId:'%d'", source, caseId, eventId)
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
 
-		return err
-	}
-
-	if id == 0 {
-		if _, err := module.db.ExecContext(ctx, "INSERT INTO placeholder_misp (caseId, eventId, source) VALUES (?,?,?)", caseId, eventId, source); err != nil {
-			fmt.Printf("error: module 'UpdateCaseId', INSERT INTO, source:'%s', caseId:'%d', eventId:'%d'", source, caseId, eventId)
-
-			return err
-		}
-
-	} else {
-		if _, err := module.db.ExecContext(ctx, "UPDATE placeholder_misp SET eventId=? WHERE caseId=? AND source=?", eventId, caseId, source); err != nil {
-			fmt.Printf("error: module 'UpdateCaseId', UPDATE, source:'%s', caseId:'%d', eventId:'%d'", source, caseId, eventId)
-
-			return err
-		}
+	res := module.db.WithContext(ctx).
+		Table("placeholder_misp").
+		Where("caseId=? AND source=?", caseId, source).
+		Update("eventId", eventId)
+	if res.Error != nil {
+		return res.Error
 	}
 
 	return nil
 }
 
 // DeleteCaseId удаляет информацию по кейсу
-func (module *ApiSqlite3Module) DeleteCaseId(ctx context.Context, caseId int) error {
-	if _, err := module.db.ExecContext(ctx, "DELETE FROM placeholder_misp WHERE caseId=?", caseId); err != nil {
-		return err
+func (module *ApiSqlite3Module) DeleteCaseId(ctx context.Context, caseId int, source string) error {
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
+
+	res := module.db.WithContext(ctx).
+		Table("placeholder_misp").
+		Where("caseId=? AND source=?", caseId, source).
+		Delete(&PlaceholderMisp{})
+	if res.Error != nil {
+		return res.Error
 	}
 
 	return nil
