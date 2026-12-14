@@ -15,7 +15,9 @@ ARG VERSION
 # эта переменная окружения нужна для сборки приложения go с поддержкой cgo
 # то есть с использованием кода C при сборке
 # это требование библиотеки go для взаимодействия с sqlite3
-ENV CGO_ENABLED=1
+# но здесь мы её отключаем и полностью убираем поддержку C так как используем
+# для доступа к базе Sqlite3 другой драйвер и ORM Gorm
+ENV CGO_ENABLED=0
 WORKDIR /go/
 COPY --from=pmisp_packages_image /go ./
 RUN echo -e "pmisp_build_image" && \
