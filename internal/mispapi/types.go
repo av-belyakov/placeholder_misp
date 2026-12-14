@@ -143,3 +143,39 @@ type EventFromMISP struct {
 		} `json:"tag"`
 	} `json:"Event"`
 }
+
+type EventMISP struct {
+	Event struct {
+		Id                 string `json:"id"`
+		UUID               string `json:"uuid"`
+		OrgId              string `json:"org_id"`
+		OrgcId             string `json:"orgc_id"`
+		Date               string `json:"date"`
+		ThreatLevelId      string `json:"threat_level_id"`
+		Info               string `json:"info"`
+		Published          bool   `json:"published"`
+		AttributeCount     string `json:"attribute_count"`
+		Analysis           string `json:"analysis"`
+		Timestamp          string `json:"timestamp"`
+		Distribution       string `json:"distribution"`
+		ProposalEmailLock  bool   `json:"proposal_email_lock"`
+		Locked             bool   `json:"locked"`
+		PublishTimestamp   string `json:"publish_timestamp"`
+		SharingGroupId     string `json:"sharing_group_id"`
+		DisableCorrelation bool   `json:"disable_correlation"`
+		ExtendsUUID        string `json:"extends_uuid"`
+		Protected          any    `json:"protected"`
+		EventCreatorEmail  string `json:"event_creator_email"`
+		Attribute          []struct {
+			Id string `json:"id"`
+		} `json:"Attribute"`
+		Object []struct {
+			Id string `json:"id"`
+		} `json:"Object"`
+		Tag []struct {
+			Id     string `json:"id"`
+			Name   string `json:"name"`
+			Colour string `json:"colour"`
+		} `json:"tag"`
+	} `json:"Event"`
+}

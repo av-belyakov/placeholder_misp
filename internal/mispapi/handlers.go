@@ -250,7 +250,7 @@ func (m *ModuleMISP) editEvent(ctx context.Context, userAuthKey string, data Inp
 			SharingGroupId: data.Data.Event.SharingGroupId,
 			ThreatLevelId:  data.Data.Event.ThreatLevelId,
 			//Timestamp:          data.Data.Event.Timestamp, // ВАЖНЫЙ ПАРАМЕТР, если это значение меньше значения в MISP событие не будет обновлено
-			Timestamp:          fmt.Sprintf("%c", time.Now().UnixMilli()), // ВАЖНЫЙ ПАРАМЕТР, если это значение меньше значения в MISP событие не будет обновлено
+			Timestamp:          fmt.Sprintf("%d", time.Now().Unix()), // ВАЖНЫЙ ПАРАМЕТР, если это значение меньше значения в MISP событие не будет обновлено (10 символов)
 			PublishTimestamp:   data.Data.Event.PublishTimestamp,
 			SightingTimestamp:  data.Data.Event.SightingTimestamp,
 			ExtendsUuid:        data.Data.Event.ExtendsUuid,

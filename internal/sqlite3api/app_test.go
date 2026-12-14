@@ -2,42 +2,42 @@ package sqlite3api_test
 
 import (
 	"context"
+	"fmt"
 	"log"
-	"os"
 	"testing"
 
-	"github.com/av-belyakov/simplelogger"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/av-belyakov/placeholder_misp/v2/constants"
 	"github.com/av-belyakov/placeholder_misp/v2/interfaces"
-	"github.com/av-belyakov/placeholder_misp/v2/internal/logginghandler"
 	"github.com/av-belyakov/placeholder_misp/v2/internal/sqlite3api"
+	"github.com/av-belyakov/placeholder_misp/v2/test/helpers"
 )
-
-var (
-	module *sqlite3api.ApiSqlite3Module
-)
-
-func TestMain(m *testing.M) {
-	simpleLogger, err := simplelogger.NewSimpleLogger(context.Background(), constants.Root_Dir, []simplelogger.Options{})
-	if err != nil {
-		log.Fatalln(err)
-	}
-
-	chZabbix := make(chan interfaces.Messager)
-	logging := logginghandler.New(simpleLogger, chZabbix)
-
-	module, err = sqlite3api.New(context.Background(), "../../backupdb/sqlite3_backup.db", logging)
-	if err != nil {
-		log.Fatalln(err)
-	}
-
-	os.Exit(m.Run())
-}
 
 func TestSqlite3Api(t *testing.T) {
-	defer module.ConnectionClose()
+	ctx, cancel := context.WithCancel(context.TODO())
+
+	logging := helpers.NewLogging()
+	go func(ctx context.Context, l interfaces.Logger) {
+		for {
+			select {
+			case <-ctx.Done():
+				return
+
+			case msg := <-l.GetChan():
+				fmt.Println("LOG:", msg)
+
+				if msg.GetType() == "error" {
+					log.Fatal(msg.GetMessage())
+				}
+
+			}
+		}
+	}(ctx, logging)
+
+	module, err := sqlite3api.New(ctx, "../../sqlite3/sqlite3.db", logging)
+	if err != nil {
+		log.Fatalln(err)
+	}
 
 	t.Run("Тест 1. Получаем существующую запись", func(t *testing.T) {
 		chRes := make(chan sqlite3api.Response)
@@ -45,12 +45,15 @@ func TestSqlite3Api(t *testing.T) {
 		module.SendData(sqlite3api.Request{
 			Command:    "search caseId",
 			ChResponse: chRes,
-			Payload:    []byte("852"),
+			Payload:    []byte("4478:rcmkha"),
 		})
 
 		msg := <-chRes
+
+		fmt.Println("--- msg.Payload:", string(msg.Payload))
+
 		eventId := string(msg.Payload)
-		assert.Equal(t, eventId, "9824")
+		assert.Equal(t, eventId, "10936")
 	})
 
 	t.Run("Тест 2. Добавляем информацию если её нет", func(t *testing.T) {
@@ -114,5 +117,9 @@ func TestSqlite3Api(t *testing.T) {
 		msg := <-chRes
 		eventId := string(msg.Payload)
 		assert.Equal(t, eventId, "0")
+	})
+
+	t.Cleanup(func() {
+		cancel()
 	})
 }
