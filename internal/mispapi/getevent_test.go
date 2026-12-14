@@ -14,9 +14,8 @@ import (
 	"github.com/av-belyakov/placeholder_misp/v2/internal/mispapi"
 )
 
-const MISP_Event_Id = "144916"
-
 func TestGetEvent(t *testing.T) {
+	const MISP_Event_Id = "144916"
 	//загружаем ключи и пароли
 	if err := godotenv.Load("../../.env"); err != nil {
 		t.Log(err)

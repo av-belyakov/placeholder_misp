@@ -1,4 +1,4 @@
-ARG BUILD_IMAGE_NAME=golang:1.27.4-alpine
+ARG BUILD_IMAGE_NAME=golang:1.27.5-alpine
 ARG IMAGE_NAME=alpine
 
 FROM ${BUILD_IMAGE_NAME} AS pmisp_packages_image
@@ -15,13 +15,14 @@ ARG VERSION
 # эта переменная окружения нужна для сборки приложения go с поддержкой cgo
 # то есть с использованием кода C при сборке
 # это требование библиотеки go для взаимодействия с sqlite3
-ENV CGO_ENABLED=1
+# но здесь мы её отключаем и полностью убираем поддержку C так как используем
+# для доступа к базе Sqlite3 другой драйвер и ORM Gorm
+ENV CGO_ENABLED=0
 WORKDIR /go/
 COPY --from=pmisp_packages_image /go ./
 RUN echo -e "pmisp_build_image" && \
     rm -r ./src && \
-    apk update && \
-    apk add --no-cache git gcc g++ && \
+    apk add --no-cache git && \
     git clone -b ${BRANCH} https://github.com/av-belyakov/placeholder_misp.git  ./src/${VERSION}/ && \
     go build -C ./src/${VERSION}/cmd/ -o ../app
 
