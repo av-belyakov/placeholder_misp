@@ -239,17 +239,18 @@ func (m *ModuleMISP) editEvent(ctx context.Context, userAuthKey string, data Inp
 		m.logger.Send("info", fmt.Sprintf("starting updating the event id:'%s', case id:'%s'", data.EventId, data.CaseId))
 
 		updateEvent := objectsmispformat.EventsMispFormat{
-			OrgId:              data.Data.Event.OrgId,
-			OrgcId:             data.Data.Event.OrgcId,
-			Info:               data.Data.Event.Info,
-			Uuid:               oldEvent.Event.UUID, // ВАЖНЫЙ ПАРАМЕТР, нужен именно UUID уже существующего события
-			Date:               data.Data.Event.Date,
-			Analysis:           data.Data.Event.Analysis,
-			Distribution:       data.Data.Event.Distribution,
-			AttributeCount:     data.Data.Event.AttributeCount,
-			SharingGroupId:     data.Data.Event.SharingGroupId,
-			ThreatLevelId:      data.Data.Event.ThreatLevelId,
-			Timestamp:          data.Data.Event.Timestamp, // ВАЖНЫЙ ПАРАМЕТР, если это значение меньше значения в MISP событие не будет обновлено
+			OrgId:          data.Data.Event.OrgId,
+			OrgcId:         data.Data.Event.OrgcId,
+			Info:           data.Data.Event.Info,
+			Uuid:           oldEvent.Event.UUID, // ВАЖНЫЙ ПАРАМЕТР, нужен именно UUID уже существующего события
+			Date:           data.Data.Event.Date,
+			Analysis:       data.Data.Event.Analysis,
+			Distribution:   data.Data.Event.Distribution,
+			AttributeCount: data.Data.Event.AttributeCount,
+			SharingGroupId: data.Data.Event.SharingGroupId,
+			ThreatLevelId:  data.Data.Event.ThreatLevelId,
+			//Timestamp:          data.Data.Event.Timestamp, // ВАЖНЫЙ ПАРАМЕТР, если это значение меньше значения в MISP событие не будет обновлено
+			Timestamp:          fmt.Sprintf("%d", time.Now().Unix()), // ВАЖНЫЙ ПАРАМЕТР, если это значение меньше значения в MISP событие не будет обновлено (10 символов)
 			PublishTimestamp:   data.Data.Event.PublishTimestamp,
 			SightingTimestamp:  data.Data.Event.SightingTimestamp,
 			ExtendsUuid:        data.Data.Event.ExtendsUuid,

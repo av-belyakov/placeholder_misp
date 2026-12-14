@@ -36,7 +36,6 @@ func New(ctx context.Context, pathToDataBase string, logging interfaces.Logger) 
 
 	module.pathSqlite3Db = pathToDataBase
 	module.db = client
-
 	// миграция структуры таблицы из структуры (если таблица создаётся впервые)
 	if err := module.db.AutoMigrate(&PlaceholderMisp{}); err != nil {
 		return module, err

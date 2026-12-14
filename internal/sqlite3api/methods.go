@@ -2,7 +2,10 @@ package sqlite3api
 
 import (
 	"context"
+	"errors"
 	"time"
+
+	"gorm.io/gorm"
 )
 
 // GetChRequest канал для запросов к модулю
@@ -26,7 +29,7 @@ func (module *ApiSqlite3Module) SearchCaseId(ctx context.Context, source string,
 		Select("eventId").
 		Where("caseId=? AND source=?", caseId, source).
 		Find(&eventIds)
-	if res.Error != nil {
+	if res.Error != nil && !errors.Is(res.Error, gorm.ErrRecordNotFound) {
 		return eventIds, res.Error
 	}
 
