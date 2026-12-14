@@ -1,4 +1,4 @@
-ARG BUILD_IMAGE_NAME=golang:1.27.4-alpine
+ARG BUILD_IMAGE_NAME=golang:1.27.5-alpine
 ARG IMAGE_NAME=alpine
 
 FROM ${BUILD_IMAGE_NAME} AS pmisp_packages_image
