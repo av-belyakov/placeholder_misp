@@ -58,11 +58,7 @@ func New(ctx context.Context, pathToDataBase string, logging interfaces.Logger) 
 		logging.Send("info", fmt.Sprintf("sqlite3api - the table `placeholder_misp` has an index named `%s`", idx.Name))
 	}
 
-	fmt.Println(1111)
-
 	module.route(ctx)
-
-	fmt.Println(2222)
 
 	go func(ctx context.Context, m *ApiSqlite3Module) {
 		<-ctx.Done()
