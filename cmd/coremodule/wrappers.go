@@ -31,8 +31,6 @@ func wrapperSetAnyThreatLevelId(f func(a any, num int)) func(a any, num int) {
 			levelId = fmt.Sprint(value)
 		}
 
-		fmt.Printf("==== func 'wrapperSetAnyThreatLevelId', TheHive levelId:'%s'\n", levelId)
-
 		switch levelId {
 		case "1":
 			levelId = "3"
@@ -40,8 +38,6 @@ func wrapperSetAnyThreatLevelId(f func(a any, num int)) func(a any, num int) {
 		case "3":
 			levelId = "1"
 		}
-
-		fmt.Printf("==== func 'wrapperSetAnyThreatLevelId', MISP levelId:'%s'\n", levelId)
 
 		f(levelId, num)
 	}
@@ -77,8 +73,6 @@ func wrapperSetAnyDistribution(f func(a any, num int)) func(a any, num int) {
 			levelId = fmt.Sprint(value)
 		}
 
-		fmt.Printf("==== func 'wrapperSetAnyDistribution', TheHive levelId:'%s'\n", levelId)
-
 		switch levelId {
 		// White
 		case "0":
@@ -93,8 +87,6 @@ func wrapperSetAnyDistribution(f func(a any, num int)) func(a any, num int) {
 		case "3":
 			levelId = "0" // Your organization only
 		}
-
-		fmt.Printf("==== func 'wrapperSetAnyDistribution', MISP levelId:'%s'\n", levelId)
 
 		f(levelId, num)
 	}
